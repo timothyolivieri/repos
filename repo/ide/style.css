@@ -83,6 +83,7 @@ body {
 .blocks-make .make-block card {
     margin: auto;
     /* text-align: center; */
+    padding: 10px;
     width: 440px;
 }
 
@@ -90,6 +91,15 @@ body {
     gap: 20px;
 }
 
+.blocks-make .make-block card box:nth-child(1) > column {
+    gap: 5px;    
+}
+
+.blocks-make .make-block card box:nth-child(1) text:nth-child(1) {
+    font-weight: bolderr;
+    font-size: 24px;
+}
+                                            
 .blocks-make .make-block card box:nth-child(2) {
     box-shadow: 0 1px 6px rgb(32 33 36 / 28%);
     margin-top: 20px;
@@ -118,6 +128,21 @@ body {
     box-shadow: 0 1px 6px rgb(32 33 36 / 28%);
     height: 50px;
     margin: 20px 0;
+}
+
+.blocks-make .make-block card box:nth-child(3) > row {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 100%;
+}
+
+
+.blocks-make .make-block card box:nth-child(3) > row input {
+    flex-grow: 1;
+    height: 50px;
+    padding-left: 20px;
 }
 
 .blocks-make .make-block card box:nth-child(3) > text {
