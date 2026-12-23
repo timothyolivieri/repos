@@ -2,10 +2,79 @@ body {
     
 }
 
+.auth-header {
+    background: white;
+    border-bottom: 1px solid black;
+    line-height: 50px;
+    position: fixed;
+    width: 100%;
+    z-index: 123;
+}
+
+.auth-block {
+    height: 100%;
+    justify-content: center;
+    min-height: 240px;
+    padding: 70px 0;
+}
+
+.auth-block card {
+    margin: auto;
+    text-align: center;
+    width: 440px;
+}
+
+.auth-block card box:nth-child(1) form {
+    display: flex;
+    border: 1px solid;
+    border-radius: 40px;
+}
+
+.auth-block card box:nth-child(1) form input[type="password"] {
+    flex: 1;
+    padding-left: 20px;
+}
+
+.blocks-make {
+    /* backdrop-filter: blur(10px); */
+    /* border-radius: 20px; */
+    bottom: 0;
+    display: none;
+    left: 0;
+    margin: auto;
+    /* height: 480px; */
+    /* min-height: 240px; */
+    /* outline: 1px solid black; */
+    /* padding: 20px; */
+    position: relative;
+    right: 0;
+    top: 0;
+    width: 100%;
+    z-index: 123;
+}
+
+.blocks-make.active {
+    display: flex;
+}
+
+.blocks-make .make-header {
+    background: white;
+    border-bottom: 1px solid black;
+    line-height: 50px;
+    position: fixed;
+    width: 100%;
+    z-index: 123;
+}
+
 .blocks-wide {
     display: flex;
+    display: none;
     flex-wrap: wrap;
     flex-direction: row;
+}
+
+.blocks-wide.active {
+    display: flex;
 }
 
 .blocks-wide .wide-header {
@@ -17,10 +86,11 @@ body {
 .blocks-wide .wide-header .header-logo {
     line-height: 50px;
     margin-right: auto;
+    padding: 0 10px;
 }
 
 .blocks-wide .wide-editor {
-    height: 100%;
+    height: calc(100% - 50px);
     width: 50%;
 }
 
@@ -29,13 +99,53 @@ body {
     flex: 0;
     height: 50px;
     line-height: 50px;
+    padding: 0 10PX;
+    width: calc(100% - 20px);
+}
+
+.blocks-wide .wide-editor .editor-header box {
+    padding: 0 10px;
+}
+
+.blocks-wide .wide-editor .editor-header box.active {
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    border-bottom: 1px solid white;
+}
+
+.blocks-wide .wide-editor .editor-section {
+    flex: 1;
+    height: calc(100% - 50px);
+}
+
+.blocks-wide .wide-editor .editor-section > card:not(.active) {
+    display: none;
+}
+
+.blocks-wide .wide-editor .editor-section > card {
+    flex-direction: row;
+    height: 100%;
+    width: 100%;
+}
+
+.blocks-wide .wide-editor .editor-section > card .section-nav {
+    flex: none;
+    height: 100%;
+    width: 240px;
+}
+
+.blocks-wide .wide-editor .editor-section > card .section-code {
+    flex: 1;
+    height: calc(100% - 20px);
+    margin: 10px;
+    outline: 1px solid black;
 }
 
 .blocks-wide .wide-preview {
     border-left: 1px solid black;
     display: flex;
     flex: 1;
-    height: 100%;
+    height: calc(100% - 50px);
     width: 50%;
 }
 
@@ -65,7 +175,82 @@ body {
     width: 100%;
 }
 
+/*CSS*/
+[css-height="40px"] {
+    height: 40px;
+}
+
+[css-width="20px"] {
+    width: 20px;
+}
+
+[css-width="40px"] {
+    width: 40px;
+}
+
 /*ICONS*/
+.gg-chevron-right {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  transform: scale(var(--ggs, 1));
+  width: 22px;
+  height: 22px;
+  border: 2px solid transparent;
+  border-radius: 100px;
+}
+.gg-chevron-right::after {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+  transform: rotate(-45deg);
+  right: 6px;
+  top: 4px;
+}
+
+.gg-git-fork {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  margin-bottom: 4px;
+  transform: scale(var(--ggs, 1));
+  width: 2px;
+  height: 14px;
+  background: currentColor;
+}
+.gg-git-fork::after,
+.gg-git-fork::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+}
+.gg-git-fork::before {
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  border-bottom-right-radius: 4px;
+  bottom: 4px;
+  width: 8px;
+  height: 6px;
+  left: 0;
+}
+.gg-git-fork::after {
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  box-shadow:
+    0 12px 0 0,
+    6px 2px 0 0;
+  border-radius: 100%;
+  left: -1px;
+  top: -1px;
+}
+
 .gg-menu {
     transform: scale(var(--ggs, 1));
 }

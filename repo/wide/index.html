@@ -6,6 +6,7 @@
         <link rel="stylesheet" href="/raw/asset/css/reset.css">
         <link rel="stylesheet" href="./style.css">
         <script src="/raw/asset/js/vanilla.js"></script>
+        <script src="/raw/asset/js/github.js"></script>
         <script src="./script.js"></script>
     </head>
     <body>
@@ -13,15 +14,94 @@
             <page route="/repos"></page>
             <page route="/repos/repo"></page>
             <page class="active" route="/repos/repo/wide">
-                <blocks class="blocks-wide">
+                <blocks auth="false" class="blocks-auth">
+                    <header class="auth-header">
+                        <section>
+                          <card>
+                            <row>
+                              <box css-margin-right="auto">
+                                <a href="../">
+                                  <ico css-width="20px">
+                                    <n class="gg-git-fork"></n>
+                                  </ico>
+                                  <text>Repos</text>
+                                </a>
+                              </box>
+                            </row>
+                          </card>
+                        </section>
+                    </header>
+                    <block class="auth-block">
+                        <section>
+                          <card css-margin="auto" css-text-align="center" css-width="440px" css-dw480px-width="280px">
+                            <column>
+                              <box>
+                                <header css-font-size="24px" css-line-height="50px">Enter GitHub Access Key</header>
+                                <form css-display="flex" css-border="1px solid black" css-border-radius="40px" css-font-size="0" css-flex-direction="column" onsubmit="mvc.controller.token(event)">                      
+                                  <input css-font-size="20px" css-line-height="40px" css-flex="1" css-width="calc(100% - 40px)" type="password">
+                                  <ico css-width="40px" css-height="40px">
+                                    <n class="gg-chevron-right"></n>
+                                    <input type="submit">
+                                  </ico>
+                                </form>
+                              </box>
+                              <box css-line-height="72px">
+                                <section>
+                                  <text css-margin="auto">or</text>
+                                </section>
+                              </box>
+                              <box css-justify-content="center">
+                                <a css-color="white" css-background="black" css-border-radius="20px" css-line-height="40px" css-margin="auto" css-width="200px">
+                                  <ico css-height="20px" css-width="20px"><n></n></ico>
+                                  <text>Signin with GitHub</text>
+                                </a>
+                              </box>
+                            </column>
+                          </card>
+                        </section>
+                    </block>
+                </blocks>
+                <blocks auth="true" class="blocks-make">
+                    <header class="make-header">
+                        <section>
+                          <card>
+                            <row>
+                              <box css-margin-right="auto">
+                                <a href="../">
+                                  <ico css-width="20px">
+                                    <n class="gg-git-fork"></n>
+                                  </ico>
+                                  <text>Repos</text>
+                                </a>
+                              </box>
+                            </row>
+                          </card>
+                        </section>
+                    </header>
+                    <block class="">
+                        <header>
+                            <card>
+                                <section>
+                                    <box>
+                                        <column>
+                                            <text>Create a new repository</text>
+                                            <text>Repositories contain a project's files and version history.</text>
+                                        </column>
+                                    </box>
+                                </section>
+                            </card>
+                        </header>
+                    </block>
+                </blocks>
+                <blocks auth="true" class="blocks-wide">
                     <header class="wide-header">
                         <section>
                             <card>
                                 <row>
                                     <box class="header-logo">
                                         <section>
-                                            <ico>
-                                                <n></n>
+                                            <ico css-width="20px">
+                                                <n class=""></n>
                                             </ico>
                                             <text>Repos</text>
                                         </section>
@@ -41,9 +121,9 @@
                         <header class="editor-header">
                             <card>
                                 <row>
-                                    <box>
+                                    <box class="active">
                                         <section>
-                                            <ico>
+                                            <ico css-width="20px">
                                                 <n></n>
                                             </ico>
                                             <text>Files</text>
@@ -51,7 +131,7 @@
                                     </box>
                                     <box>
                                         <section>
-                                            <ico>
+                                            <ico css-width="20px">
                                                 <n></n>
                                             </ico>
                                             <text>Console</text>
@@ -59,7 +139,7 @@
                                     </box>
                                     <box>
                                         <section>
-                                            <ico>
+                                            <ico css-width="20px">
                                                 <n></n>
                                             </ico>
                                             <text>DOM</text>
@@ -67,7 +147,7 @@
                                     </box>
                                     <box>
                                         <section>
-                                            <ico>
+                                            <ico css-width="20px">
                                                 <n></n>
                                             </ico>
                                             <text>Application</text>
@@ -75,7 +155,7 @@
                                     </box>
                                     <box>
                                         <section>
-                                            <ico>
+                                            <ico css-width="20px">
                                                 <n></n>
                                             </ico>
                                             <text>Config</text>
@@ -84,10 +164,10 @@
                                 </row>
                             </card>
                         </header>
-                        <section>
-                            <card>
-                                <nav></nav>
-                                <section>
+                        <section class="editor-section">
+                            <card class="active">
+                                <nav class="section-nav"></nav>
+                                <section class="section-code">
                                     <box id="CodeMirror1"></box>
                                 </section>
                             </card>
@@ -118,7 +198,7 @@
                             </card>
                         </header>
                         <section class="preview-section">
-                            <iframe src="/"></iframe>
+                            <iframe></iframe>
                         </section>
                     </block>
                 </blocks>
