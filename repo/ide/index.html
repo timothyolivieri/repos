@@ -78,19 +78,45 @@
                           </card>
                         </section>
                     </header>
-                    <block class="">
-                        <header>
+                    <block class="make-block">
+                        <section>
                             <card>
-                                <section>
+                                <column>
                                     <box>
                                         <column>
                                             <text>Create a new repository</text>
                                             <text>Repositories contain a project's files and version history.</text>
                                         </column>
+                                    </box>                                  
+                                    <box>
+                                        <column class="width-100pct">
+                                            <label>
+                                                <input checked name="owner" type="radio">
+                                                <ico css-height="20px" css-width="20px"></ico>
+                                                <span data-name="owner">owner</span>                              
+                                            </label>
+                                        </column>
+                                        <template>
+                                            <label>
+                                                <input name="owner" type="radio">
+                                                <ico css-height="20px" css-width="20px"></ico>
+                                                <span placeholder="owner"></span>                              
+                                            </label>
+                                        </template>
                                     </box>
-                                </section>
+                                    <box>
+                                        <text>Name</text>
+                                        <row class="height-100pct left-0 position-absolute right-0 top-0 width-100pct">
+                                            <input class="flex-grow-1 height-50px padding-left-20px" name="name" type="text">
+                                            <ico data-tap="event.target.closest('ico').find('input').click()">
+                                                <n class="gg-chevron-right"></n>
+                                                <input type="submit">
+                                            </ico>
+                                        </row>
+                                    </box>
+                                </column>
                             </card>
-                        </header>
+                        </section>
                     </block>
                 </blocks>
                 <blocks auth="true" class="blocks-wide">
