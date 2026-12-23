@@ -1,0 +1,91 @@
+body {
+    
+}
+
+.blocks-wide {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+}
+
+.blocks-wide .wide-header {
+    box-shadow: 0 0 5px black;
+    height: 50px;
+    width: 100%;
+}
+
+.blocks-wide .wide-header .header-logo {
+    line-height: 50px;
+    margin-right: auto;
+}
+
+.blocks-wide .wide-editor {
+    height: 100%;
+    width: 50%;
+}
+
+.blocks-wide .wide-editor .editor-header {
+    border-bottom: 1px solid black;
+    flex: 0;
+    height: 50px;
+    line-height: 50px;
+}
+
+.blocks-wide .wide-preview {
+    border-left: 1px solid black;
+    display: flex;
+    flex: 1;
+    height: 100%;
+    width: 50%;
+}
+
+.blocks-wide .wide-preview .preview-header {
+    border-bottom: 1px solid black;
+    flex: 0;
+    height: 50px;
+    line-height: 50px;
+}
+
+.blocks-wide .wide-preview .preview-header .header-card {
+    border-radius: 50px;
+    height: 40px;
+    margin: 5px;
+    outline: 1px solid black;
+    width: 100%;
+}
+
+.blocks-wide .wide-preview .preview-section {
+    flex: 1;
+    height: 100%;
+}
+
+.blocks-wide .wide-preview .preview-section iframe {
+    flex: 1;
+    height: 100%;
+    width: 100%;
+}
+
+/*ICONS*/
+.gg-menu {
+    transform: scale(var(--ggs, 1));
+}
+.gg-menu,
+.gg-menu::after,
+.gg-menu::before {
+    box-sizing: border-box;
+    position: relative;
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 3px;
+    background: currentColor;
+}
+.gg-menu::after,
+.gg-menu::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+}
+.gg-menu::after {
+    top: 6px;
+}

@@ -1,0 +1,128 @@
+<html lang="en">
+    <head>
+        <title>Repos</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="/raw/asset/css/reset.css">
+        <link rel="stylesheet" href="./style.css">
+        <script src="/raw/asset/js/vanilla.js"></script>
+        <script src="./script.js"></script>
+    </head>
+    <body>
+        <main>
+            <page route="/repos"></page>
+            <page route="/repos/repo"></page>
+            <page class="active" route="/repos/repo/wide">
+                <blocks class="blocks-wide">
+                    <header class="wide-header">
+                        <section>
+                            <card>
+                                <row>
+                                    <box class="header-logo">
+                                        <section>
+                                            <ico>
+                                                <n></n>
+                                            </ico>
+                                            <text>Repos</text>
+                                        </section>
+                                    </box>
+                                    <box>
+                                        <section>
+                                            <ico>
+                                                <n class="gg-menu"></n>
+                                            </ico>
+                                        </section>
+                                    </box>
+                                </row>
+                            </card>
+                        </section>
+                    </header>
+                    <block class="wide-editor">
+                        <header class="editor-header">
+                            <card>
+                                <row>
+                                    <box>
+                                        <section>
+                                            <ico>
+                                                <n></n>
+                                            </ico>
+                                            <text>Files</text>
+                                        </section>
+                                    </box>
+                                    <box>
+                                        <section>
+                                            <ico>
+                                                <n></n>
+                                            </ico>
+                                            <text>Console</text>
+                                        </section>
+                                    </box>
+                                    <box>
+                                        <section>
+                                            <ico>
+                                                <n></n>
+                                            </ico>
+                                            <text>DOM</text>
+                                        </section>
+                                    </box>
+                                    <box>
+                                        <section>
+                                            <ico>
+                                                <n></n>
+                                            </ico>
+                                            <text>Application</text>
+                                        </section>
+                                    </box>
+                                    <box>
+                                        <section>
+                                            <ico>
+                                                <n></n>
+                                            </ico>
+                                            <text>Config</text>
+                                        </section>
+                                    </box>
+                                </row>
+                            </card>
+                        </header>
+                        <section>
+                            <card>
+                                <nav></nav>
+                                <section>
+                                    <box id="CodeMirror1"></box>
+                                </section>
+                            </card>
+                            <card></card>
+                            <card></card>
+                            <card></card>
+                            <card></card>
+                        </section>
+                    </block>
+                    <block class="wide-preview">
+                        <header class="preview-header">
+                            <card class="header-card">
+                                <form>
+                                    <box>
+                                        <section>
+                                            <input type="text">
+                                        </section>
+                                    </box>
+                                    <box>
+                                        <section>
+                                            <ico>
+                                                <n class="gg-chevron-right"></n>
+                                            </ico>
+                                            <input type="submit">
+                                        </section>
+                                    </box>
+                                </form>
+                            </card>
+                        </header>
+                        <section class="preview-section">
+                            <iframe src="/"></iframe>
+                        </section>
+                    </block>
+                </blocks>
+            </page>
+        </main>
+    </body>
+</html>
