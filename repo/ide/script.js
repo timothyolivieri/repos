@@ -6,6 +6,34 @@ mvc.view['/repos/repo/ide'] = async(token) => {
   var vp = document.querySelector("page.active");
   if(window.location.search.length > 0) {
     vp.querySelector(".blocks-wide").classList.add("active");
+    const params = new URLSearchParams(window.location.search);
+    var path = params.get("path").replace(/^\/|\/$/g, '');
+    if(path) {
+      var split = path.split("/");
+      var owner = split[0];
+      var repo = split[1];
+      split.splice(0,2);
+      var resource = "/" + split.join('/')
+      console.log({path}, {owner, repo, resource});
+      var contents = await github.repos.contents({
+        owner,
+        repo,
+        resource
+      }, {
+        cache: "reload"
+      });
+      console.log({contents});
+      if(contents.length > 0) {
+        var c = 0;
+        do {
+          var name = contents[c].name;
+          var icon = contents[c].type === "dir" ? "gg-folder" : "gg-file";
+          var html = `<box><section><ico css-width="20px"><n class="` + icon + `"></n></ico><text>` + name + `</text></section></box>`;
+          vp.find(".editor-section .section-nav").insertAdjacentHTML("beforeEnd", html);
+          c++;
+        } while(c < contents.length);
+      }
+    }
   } else {
     vp.querySelector(".blocks-make").classList.add("active");
     
@@ -13,9 +41,9 @@ mvc.view['/repos/repo/ide'] = async(token) => {
     vp.find('[data-name="owner"]').textContent = user.login;
 
     var orgs = await github.user.orgs({
-        query: {
-            per_page: 100
-        }
+      query: {
+          per_page: 100
+      }
     }, {
         cache: "reload"
     });
