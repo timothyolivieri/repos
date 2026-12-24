@@ -2,6 +2,10 @@ body {
     
 }
 
+body main:has(.blocks-wide.active) {
+    height: 100%;
+}
+
 /*AUTH*/
 .auth-header {
     background: white;
