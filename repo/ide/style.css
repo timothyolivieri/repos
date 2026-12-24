@@ -101,6 +101,7 @@ body {
 }
                                             
 .blocks-make .make-block card box:nth-child(2) {
+    border-radius: 10px;
     box-shadow: 0 1px 6px rgb(32 33 36 / 28%);
     margin-top: 20px;
 }
@@ -109,6 +110,7 @@ body {
     align-items: center;
     display: flex;
     gap: 5px;
+    height: 50px;
     line-height: 50px;
 }
 
@@ -186,6 +188,13 @@ body {
     width: 50%;
 }
 
+@media (max-width: 768px) {
+   .blocks-wide .wide-editor {
+        height: calc((100% - 50px)/2);
+        width: 100%;
+    } 
+}
+
 .blocks-wide .wide-editor .editor-header {
     border-bottom: 1px solid black;
     flex: 0;
@@ -197,6 +206,16 @@ body {
 
 .blocks-wide .wide-editor .editor-header box {
     padding: 0 10px;
+}
+
+.blocks-wide .wide-editor .editor-header box > section {
+    gap: 5px;
+}
+
+@media (max-width: 1024px) {
+    .blocks-wide .wide-editor .editor-header box > section > text {
+        display: none;
+    }
 }
 
 .blocks-wide .wide-editor .editor-header box.active {
@@ -220,10 +239,26 @@ body {
     width: 100%;
 }
 
+@media (max-width: 1024px) {
+   .blocks-wide .wide-editor .editor-section > card {
+        flex-direction: column;
+        height: 100%;
+        width: 100%;
+    } 
+}
+
 .blocks-wide .wide-editor .editor-section > card .section-nav {
     flex: none;
     height: 100%;
     width: 240px;
+}
+
+@media (max-width: 1024px) {
+    .blocks-wide .wide-editor .editor-section > card .section-nav {
+        flex: none;
+        height: 50px;
+        width: 100%;
+    }
 }
 
 .blocks-wide .wide-editor .editor-section > card .section-code {
@@ -233,12 +268,32 @@ body {
     outline: 1px solid black;
 }
 
+@media (max-width: 1024px) {
+    .blocks-wide .wide-editor .editor-section > card .section-code {
+        flex: none;
+        height: calc(100% - 60px);
+        margin: 0 10px 10px 10px;
+        width: calc(100% - 20px);
+    }
+}
+
 .blocks-wide .wide-preview {
     border-left: 1px solid black;
     display: flex;
     flex: 1;
     height: calc(100% - 50px);
     width: 50%;
+}
+
+@media (max-width: 768px) {
+    .blocks-wide .wide-preview {
+        border-left: 0px solid black;
+        border-top: 1px solid black;
+        display: flex;
+        flex: 1;
+        height: calc(100% - 50px);
+        width: 50%;
+    }
 }
 
 .blocks-wide .wide-preview .preview-header {
@@ -254,6 +309,10 @@ body {
     margin: 5px;
     outline: 1px solid black;
     width: 100%;
+}
+
+.blocks-wide .wide-preview .preview-header .header-card box:nth-child(1) {
+    flex: 1;
 }
 
 .blocks-wide .wide-preview .preview-section {
@@ -285,6 +344,37 @@ body {
 }
 
 /*ICONS*/
+.gg-browser {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  transform: scale(var(--ggs, 1));
+  width: 24px;
+  height: 18px;
+  border: 2px solid;
+  border-radius: 3px;
+}
+.gg-browser::after,
+.gg-browser::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  top: 4px;
+}
+.gg-browser::after {
+  border-radius: 3px;
+  width: 2px;
+  box-shadow:
+    3px 0 0,
+    6px 0 0;
+  top: 1px;
+  left: 1px;
+}
+
 .gg-chevron-right {
   box-sizing: border-box;
   position: relative;
@@ -307,6 +397,79 @@ body {
   transform: rotate(-45deg);
   right: 6px;
   top: 4px;
+}
+
+.gg-code-slash {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  transform: rotate(15deg) scale(var(--ggs, 1));
+  width: 2px;
+  height: 16px;
+  background: currentColor;
+}
+.gg-code-slash::after,
+.gg-code-slash::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  transform: rotate(-60deg);
+}
+.gg-code-slash::before {
+  border-left: 2px solid;
+  border-top: 2px solid;
+  left: -8px;
+  top: 5px;
+}
+.gg-code-slash::after {
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  right: -8px;
+  top: 3px;
+}
+
+.gg-file-document {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  transform: scale(var(--ggs, 1));
+  width: 14px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-right: 0;
+  border-top: 0;
+  box-shadow: 0 0 0 2px;
+  border-radius: 1px;
+  border-top-right-radius: 4px;
+  overflow: hidden;
+}
+.gg-file-document::after,
+.gg-file-document::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+}
+.gg-file-document::before {
+  background: currentColor;
+  box-shadow:
+    0 4px 0,
+    -6px -4px 0;
+  left: 0;
+  width: 10px;
+  height: 2px;
+  top: 8px;
+}
+.gg-file-document::after {
+  width: 6px;
+  height: 6px;
+  border-left: 2px solid;
+  border-bottom: 2px solid;
+  right: -1px;
+  top: -1px;
 }
 
 .gg-git-fork {
@@ -369,4 +532,69 @@ body {
 }
 .gg-menu::after {
     top: 6px;
+}
+
+.gg-options {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  transform: scale(var(--ggs, 1));
+  width: 10px;
+  height: 2px;
+  box-shadow:
+    -3px 4px 0 0,
+    3px -4px 0 0;
+}
+.gg-options::after,
+.gg-options::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 2px solid;
+  border-radius: 100%;
+}
+.gg-options::before {
+  top: -7px;
+  left: -4px;
+}
+.gg-options::after {
+  bottom: -7px;
+  right: -4px;
+}
+
+.gg-terminal {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  transform: scale(var(--ggs, 1));
+  width: 24px;
+  height: 20px;
+  border: 2px solid;
+  border-radius: 2px;
+}
+.gg-terminal::after,
+.gg-terminal::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+}
+.gg-terminal::before {
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: rotate(-45deg);
+  width: 6px;
+  height: 6px;
+  top: 5px;
+  left: 3px;
+}
+.gg-terminal::after {
+  width: 4px;
+  height: 2px;
+  background: currentColor;
+  top: 10px;
+  left: 11px;
 }
