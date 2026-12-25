@@ -1,3 +1,4 @@
+window.cm = {};
 window.mvc = {};
 mvc.model = {};
 mvc.view = {};
@@ -27,8 +28,9 @@ mvc.view['/repos/repo/ide'] = async(token) => {
         var c = 0;
         do {
           var name = contents[c].name;
-          var icon = contents[c].type === "dir" ? "gg-folder" : "gg-file";
-          var html = `<box><section><ico css-width="20px"><n class="` + icon + `"></n></ico><text>` + name + `</text></section></box>`;
+          var type = contents[c].type;
+          var icon = type === "dir" ? "gg-folder" : "gg-file";
+          var html = `<box data-type="` + type + `"><section><ico css-width="20px"><n class="` + icon + `"></n></ico><text>` + name + `</text></section></box>`;
           vp.find(".editor-section .section-nav").insertAdjacentHTML("beforeEnd", html);
           c++;
         } while(c < contents.length);
@@ -60,6 +62,52 @@ mvc.view['/repos/repo/ide'] = async(token) => {
   }
 }
 mvc.controller = {};
+mvc.controller.file = async(target) => {
+  var box = target.closest("box");
+  if(box) {
+    var name = box.querySelector("text").textContent;
+    var type = box.dataset.type;
+    if(type === "dir") {
+      
+    }
+    else if(type === "file") {
+      var editor = document.createElement("box");
+      editor.innerHTML = `<section></section>`;
+      var code = document.querySelector(".section-code");
+      code.append(editor);
+      cm.html = CodeMirror(editor.firstElementChild, {  
+        lineNumbers: true,    
+        lineWrapping: true,
+        htmlMode: true,
+        mode: 'xml',   
+        styleActiveLine: true,    
+        matchBrackets: true    
+      });
+      const params = new URLSearchParams(window.location.search);
+      var path = params.get("path").replace(/^\/|\/$/g, '');
+      var split = path.split("/");
+      var owner = split[0];
+      var repo = split[1];
+      split.splice(0,2);
+      var resource = "/" + split.join('/') + (split.length > 0 ? "/" : "") + name;
+      console.log({path}, {owner, repo, resource});
+      try {
+        var contents = await github.repos.contents({
+          owner,
+          repo,
+          resource
+        }, {
+          cache: "reload"
+        });
+        var content = atob(contents.content)
+        console.log({contents, content});
+        cm.html.setValue(content);
+      } catch(e) {
+        
+      }
+    }
+  }
+};
 mvc.controller.tool = (target) => {
   var box = target.closest("box");
   if(box) {
@@ -94,3 +142,55 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   mvc.view['/repos/repo/ide'](githubToken); 
 });
+
+function getBlobURL(code, type) {
+  const blob = new Blob([code], { type });
+  return URL.createObjectURL(blob);
+}
+
+function getPageURL(html,css,js) {
+  const cssURL = getBlobURL(css, 'text/css');
+  const jsURL = getBlobURL(js, 'text/javascript');
+  const source = `
+
+    <html>
+
+      <head>
+
+        ${css && `<link rel="stylesheet" type="text/css" href="${cssURL}" />`}
+
+        ${js && `<script src="${jsURL}">${atob('PC9zY3JpcHQ+')}`}
+
+      </head>
+
+      <body>
+
+        ${html || ''}
+
+      </body>
+
+    </html>
+
+  `;
+
+  return getBlobURL(source, 'text/html');
+
+}
+
+function pvw() {
+  dom.iframe.code.doc = document.getElementById("iframe-code").contentDocument;
+  dom.iframe.code.head = document.getElementById("iframe-code").contentDocument.querySelector('head');
+  dom.iframe.code.head.innerHTML = '<style id="style"></style>';
+  dom.iframe.code.style = dom.iframe.code.head.querySelector('style');
+  dom.iframe.code.body = document.getElementById("iframe-code").contentDocument.querySelector('body');
+}
+
+function upd() {
+  pvw();
+  var html = cm.html.getValue();
+  var css = cm.css.getValue();
+  var js = cm.js.getValue();
+  var page = getPageURL(html,css,js);
+  dom.iframe.code.style.textContent = css;
+  dom.iframe.code.elem.src = page;
+}

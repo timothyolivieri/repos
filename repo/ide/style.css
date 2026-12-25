@@ -302,6 +302,16 @@ body main:has(.blocks-wide.active) {
     }
 }
 
+.blocks-wide .wide-editor .editor-section > card .section-code box {
+    height: 100%;
+    width: 100%;
+}
+
+.blocks-wide .wide-editor .editor-section > card .section-code box .CodeMirror {
+    height: 100%;
+    width: 100%;
+}
+    
 .blocks-wide .wide-preview {
     border-left: 1px solid black;
     display: flex;
