@@ -60,6 +60,16 @@ mvc.view['/repos/repo/ide'] = async(token) => {
   }
 }
 mvc.controller = {};
+mvc.controller.tool = (target) => {
+  var box = target.closest("box");
+  if(box) {
+    box.parentNode.querySelector("box.active").classList.remove("active");
+    box.classList.add("active");
+    box.closest(".editor-header").nextElementSibling.querySelector("card.active").classList.remove("active");
+    //console.log(box.closest(".editor-header").nextElementSibling.querySelectorAll("card")[box.index()])
+    box.closest(".editor-header").nextElementSibling.querySelectorAll("card")[box.index()].classList.add("active");
+  }
+}
 mvc.controller.logout = () => {
   localStorage.removeItem('github-token');
   document.body.removeAttribute('auth');
