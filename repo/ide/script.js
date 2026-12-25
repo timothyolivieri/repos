@@ -66,7 +66,6 @@ mvc.controller.tool = (target) => {
     box.parentNode.querySelector("box.active").classList.remove("active");
     box.classList.add("active");
     box.closest(".editor-header").nextElementSibling.querySelector("card.active").classList.remove("active");
-    //console.log(box.closest(".editor-header").nextElementSibling.querySelectorAll("card")[box.index()])
     box.closest(".editor-header").nextElementSibling.querySelectorAll("card")[box.index()].classList.add("active");
   }
 }
