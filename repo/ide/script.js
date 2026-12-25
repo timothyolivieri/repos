@@ -35,6 +35,15 @@ mvc.view['/repos/repo/ide'] = async(token) => {
           c++;
         } while(c < contents.length);
       }
+      var contents = await github.repos.contents({
+        owner,
+        repo,
+        resource: "/index.html"
+      }, {
+        cache: "reload"
+      });
+      var iframe = document.querySelector("iframe");
+      iframe.src = getBlobURL(atob(contents.content), 'text/html');
     }
   } else {
     vp.querySelector(".blocks-make").classList.add("active");
@@ -63,12 +72,46 @@ mvc.view['/repos/repo/ide'] = async(token) => {
 }
 mvc.controller = {};
 mvc.controller.file = async(target) => {
+  var vp = document.querySelector("page.active");
   var box = target.closest("box");
   if(box) {
     var name = box.querySelector("text").textContent;
     var type = box.dataset.type;
     if(type === "dir") {
-      
+      const params = new URLSearchParams(window.location.search);
+      var path = params.get("path").replace(/^\/|\/$/g, '');
+      var split = path.split("/");
+      var owner = split[0];
+      var repo = split[1];
+      split.splice(0,2);
+      var resource = "/" + split.join('/') + (split.length > 0 ? "/" : "") + name;
+      console.log({owner, repo, resource});
+      try {
+        var contents = await github.repos.contents({
+          owner,
+          repo,
+          resource
+        }, {
+          cache: "reload"
+        });
+        console.log({contents});
+        if(contents.length > 0) {
+          vp.find(".editor-section .section-nav").innerHTML = "";
+          var c = 0;
+          do {
+            var name = contents[c].name;
+            var type = contents[c].type;
+            var icon = type === "dir" ? "gg-folder" : "gg-file";
+            var html = `<box data-type="` + type + `"><section><ico css-width="20px"><n class="` + icon + `"></n></ico><text>` + name + `</text></section></box>`;
+            vp.find(".editor-section .section-nav").insertAdjacentHTML("beforeEnd", html);
+            c++;
+          } while(c < contents.length);
+          var link = window.location.pathname + "?path=" + owner + "/" + repo + resource;
+          history.pushState(link, '', link);
+        }
+      } catch(e) {
+        
+      }
     }
     else if(type === "file") {
       var editor = document.createElement("box");
