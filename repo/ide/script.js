@@ -72,6 +72,7 @@ mvc.controller.file = async(target) => {
     }
     else if(type === "file") {
       var editor = document.createElement("box");
+      editor.classList.add("active");
       editor.innerHTML = `<section></section>`;
       var code = document.querySelector(".section-code");
       code.append(editor);
@@ -99,7 +100,7 @@ mvc.controller.file = async(target) => {
         }, {
           cache: "reload"
         });
-        var content = atob(contents.content)
+        var content = atob(contents.content);
         console.log({contents, content});
         cm.html.setValue(content);
       } catch(e) {
