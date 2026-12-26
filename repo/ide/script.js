@@ -42,8 +42,17 @@ mvc.view['/repos/repo/ide'] = async(token) => {
       }, {
         cache: "reload"
       });
-      var iframe = document.querySelector("iframe");
-      iframe.src = getBlobURL(atob(contents.content), 'text/html');
+      var html = new DOMParser().parseFromString(atob(contents.content), "text/html");
+      var scripts = html.firstElementChild.querySelectorAll("script");
+      var iframe = document.querySelector("iframe");  
+      iframe.src = getBlobURL(html.firstElementChild.outerHTML, 'text/html');
+      await navigator.serviceWorker.register('sw.js');
+      if (!navigator.serviceWorker.controller) {
+        await new Promise(resolve =>
+          navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true })
+        );
+      }
+      console.log({html, scripts});
     }
   } else {
     vp.querySelector(".blocks-make").classList.add("active");
@@ -179,7 +188,7 @@ mvc.controller.token = async(event) => {
     alert('Invalid Access Token');
   }
 };
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async() => {  
   var githubToken = localStorage.getItem("github-token");
   if(githubToken) {
     document.body.setAttribute("auth", githubToken);   
@@ -196,29 +205,17 @@ function getPageURL(html,css,js) {
   const cssURL = getBlobURL(css, 'text/css');
   const jsURL = getBlobURL(js, 'text/javascript');
   const source = `
-
     <html>
-
       <head>
-
         ${css && `<link rel="stylesheet" type="text/css" href="${cssURL}" />`}
-
         ${js && `<script src="${jsURL}">${atob('PC9zY3JpcHQ+')}`}
-
       </head>
-
       <body>
-
         ${html || ''}
-
       </body>
-
     </html>
-
   `;
-
   return getBlobURL(source, 'text/html');
-
 }
 
 function pvw() {
