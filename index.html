@@ -10,7 +10,56 @@
   </head>
   <body>
     <main>
-      <page route="/repos"></page>
+      <page class="active" route="/repos">
+        <blocks>
+          <header class="auth-header">
+              <section>
+                <card>
+                  <row>
+                    <box css-margin-right="auto">
+                      <a>
+                        <ico css-width="20px">
+                          <n class="gg-git-fork"></n>
+                        </ico>
+                        <text>Repos</text>
+                      </a>
+                    </box>
+                    <box>
+                      <a href="../repos/repo/ide">
+                        <ico>
+                          <n class="gg-math-plus"></n>
+                        </ico>
+                      </a>
+                    </box>
+                    <box>
+                      <a href="../repos/repo">
+                        <ico>
+                          <n class="gg-user"></n>
+                        </ico>
+                      </a>
+                    </box>
+                  </row>
+                </card>
+              </section>
+          </header>
+          <block class="suggested-users">
+            <section>
+              <card>
+                <row></row>
+                <template id="template-users">
+                  <box>
+                    <section>
+                      <picture></picture>
+                      <text>username</text>
+                    </section>
+                  </box>
+                </template>
+              </card>
+            </section>
+          </block>
+          <block></block>
+        </blocks>
+      </page>
       <page route="/repos/repo"></page>
       <page route="/repos/repo/wide"></page>
       <page route="/repos/user"></page>
