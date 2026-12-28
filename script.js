@@ -13,6 +13,16 @@ mvc.view['/'] = async(token) => {
       template.previousElementSibling.append(clone);
       u++;
     } while(u < 10)
+    
+    var repos = JSON.parse(await ajax("raw/asset/json/featured-repos.json"));
+    console.log(8, {repos});
+    var template = document.getElementById("template-repos");
+    var u = 0;
+    do {
+      var clone = template.content.firstElementChild.cloneNode(true);
+      template.previousElementSibling.append(clone);
+      u++;
+    } while(u < 15)
   } catch(e) {
     console.log(e);
   }

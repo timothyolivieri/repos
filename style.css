@@ -53,6 +53,37 @@ body {
 }
 
 
+
+
+.featured-repos {
+  margin-top: 50px;
+  padding: 20px;
+}
+
+.featured-repos card {
+  margin: auto;
+  width: 1280px;
+}
+
+.featured-repos card > row {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(5, minmax(0, 1fr))
+}
+
+.featured-repos card > row box > section {
+  flex-direction: column;
+  gap: 5px;
+  text-align: center;
+}
+
+.featured-repos card > row box svg {
+  width: 100%;
+  height: auto;
+}
+
+
+
 /*CSS*/
 [css-width="20px"] {
   width: 20px;
