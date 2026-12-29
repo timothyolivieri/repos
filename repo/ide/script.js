@@ -44,14 +44,51 @@ mvc.view['/repos/repo/ide'] = async(token) => {
       });
       var html = new DOMParser().parseFromString(atob(contents.content), "text/html");
       var scripts = html.firstElementChild.querySelectorAll("script");
-      var iframe = document.querySelector("iframe");  
+      var script = document.createElement("script");
+      script.innerHTML = `
+const { fetch: originalFetch } = window;
+window.fetch = async (...args) => {
+  let [resource, config] = args;
+  const params = new URLSearchParams(window.parent.location.search)
+  var path = params.get("path");
+  var split = path.replace(/^\/|\/$/g, '').split("/");
+  var owner = split[0];
+  var repo = split[1];
+  split.splice(0,2);
+  var pathname = (resource.startsWith("/") ? "" : "/") + resource;
+  console.log(52, {resource, config}, {path, owner, repo, resource});
+
+  // Request interceptor: modify the request
+  if (config && config.headers) {
+    config.headers.set('X-Custom-Header', 'Injected');
+  }
+  // Example: change URL
+  function isExternal(path) {
+    return new URL(path, window.location.origin).origin !== window.location.origin;
+  }
+  if(!isExternal(resource)) {
+    resource = 'https://api.github.com' + "/repos/" + owner + "/" + repo + "/contents" + pathname;
+  }
+
+  // Call the original fetch
+  const response = await originalFetch(resource, config);
+
+  // Response interceptor: modify the response
+  if (response.ok) {
+    const json = await response.json();
+    json.customField = 'modified';
+    return new Response(atob(json.content), response);
+  }
+
+  return response;
+};
+      `
+      html.firstElementChild.prepend(script);
+      var iframe = document.querySelector("iframe"); 
+      iframe.contentWindow.fetch = async(event) => {
+        console.log("iframe fetching", event);
+      };
       iframe.src = getBlobURL(html.firstElementChild.outerHTML, 'text/html');
-      await navigator.serviceWorker.register('sw.js');
-      if (!navigator.serviceWorker.controller) {
-        await new Promise(resolve =>
-          navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true })
-        );
-      }
       console.log({html, scripts});
     }
   } else {

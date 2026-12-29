@@ -11,8 +11,10 @@ self.addEventListener('fetch', (event) => {
       return fetch(event.request);
     }
     var referrer = event.request.referrer;
-    var url = new URL(referrer);
-    console.log(17, {url});
+    if(referrer) {
+      var url = new URL(referrer);
+      console.log(17, {url});
+    }
     const headers = new Headers(event.request.headers);
     headers.set('X-From-Parent', 'yes');
     return fetch(new Request(event.request, { headers }));
