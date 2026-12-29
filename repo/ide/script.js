@@ -56,28 +56,38 @@ window.fetch = async (...args) => {
   var repo = split[1];
   split.splice(0,2);
   var pathname = (resource.startsWith("/") ? "" : "/") + resource;
-  console.log(52, {resource, config}, {path, owner, repo, resource});
+  const accessToken = window.parent.localStorage["github-token"]; 
+  console.log(60, accessToken);
 
   // Request interceptor: modify the request
   if (config && config.headers) {
     config.headers.set('X-Custom-Header', 'Injected');
   }
-  // Example: change URL
+  accessToken ? config.headers = {
+      Accept: "application/vnd.github+json",
+      Authorization: "token " + accessToken,
+      'If-None-Match': ''
+  } : null;    
+  
   function isExternal(path) {
     return new URL(path, window.location.origin).origin !== window.location.origin;
   }
   if(!isExternal(resource)) {
     resource = 'https://api.github.com' + "/repos/" + owner + "/" + repo + "/contents" + pathname;
   }
+  console.log(52, {resource, config}, {path, owner, repo}, {resource, ext: isExternal(resource)});
 
-  // Call the original fetch
+
   const response = await originalFetch(resource, config);
-
-  // Response interceptor: modify the response
   if (response.ok) {
-    const json = await response.json();
-    json.customField = 'modified';
-    return new Response(atob(json.content), response);
+    try {
+      const json = await response.json();
+      //JSON.parse(json);
+      return new Response(atob(json.content), response);
+    } catch(e) {
+      console.log(89, {e, response});
+      return new Response(response);    
+    }
   }
 
   return response;
