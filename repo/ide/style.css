@@ -307,6 +307,10 @@ body main:has(.blocks-wide.active) {
     width: 100%;
 }
 
+.blocks-wide .wide-editor .editor-section > card .section-code box:not(.active) {
+    display:none;    
+}
+
 .blocks-wide .wide-editor .editor-section > card .section-code box .CodeMirror {
     height: 100%;
     width: 100%;

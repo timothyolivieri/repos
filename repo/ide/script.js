@@ -46,6 +46,7 @@ mvc.view['/repos/repo/ide'] = async(token) => {
       var scripts = html.firstElementChild.querySelectorAll("script");
       var script = document.createElement("script");
       script.innerHTML = `
+window.location.hash = "#/";
 const { fetch: originalFetch } = window;
 window.fetch = async (...args) => {
   let [resource, config] = args;
@@ -170,19 +171,6 @@ mvc.controller.file = async(target) => {
       }
     }
     else if(type === "file") {
-      var editor = document.createElement("box");
-      editor.classList.add("active");
-      editor.innerHTML = `<section></section>`;
-      var code = document.querySelector(".section-code");
-      code.append(editor);
-      cm.html = CodeMirror(editor.firstElementChild, {  
-        lineNumbers: true,    
-        lineWrapping: true,
-        htmlMode: true,
-        mode: 'xml',   
-        styleActiveLine: true,    
-        matchBrackets: true    
-      });
       const params = new URLSearchParams(window.location.search);
       var path = params.get("path").replace(/^\/|\/$/g, '');
       var split = path.split("/");
@@ -191,19 +179,41 @@ mvc.controller.file = async(target) => {
       split.splice(0,2);
       var resource = "/" + split.join('/') + (split.length > 0 ? "/" : "") + name;
       console.log({path}, {owner, repo, resource});
-      try {
-        var contents = await github.repos.contents({
-          owner,
-          repo,
-          resource
-        }, {
-          cache: "reload"
+      
+      var code = document.querySelector(".section-code");
+      if(code.querySelector("box[data-resource='" + resource + "']")) {
+        code.querySelector(".active") ? code.querySelector(".active").classList.remove("active") : null;
+        code.querySelector("box[data-resource='" + resource + "']").classList.add("active");
+      } else {
+        var editor = document.createElement("box");
+        editor.classList.add("active");
+        editor.dataset.resource = resource;
+        editor.innerHTML = `<section></section>`;
+        code.querySelector(".active") ? code.querySelector(".active").classList.remove("active") : null;
+        code.append(editor);
+        cm.html = CodeMirror(editor.firstElementChild, {  
+          lineNumbers: true,    
+          lineWrapping: true,
+          htmlMode: true,
+          mode: 'xml',   
+          styleActiveLine: true,    
+          matchBrackets: true    
         });
-        var content = atob(contents.content);
-        console.log({contents, content});
-        cm.html.setValue(content);
-      } catch(e) {
-        
+        try {
+          var contents = await github.repos.contents({
+            owner,
+            repo,
+            resource
+          }, {
+            cache: "reload"
+          });
+          var content = atob(contents.content);
+          console.log({contents, content});
+          cm.html.setValue(content);
+        } 
+        catch(e) {
+          
+        }
       }
     }
   }
